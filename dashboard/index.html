@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="../assets/file_000000005b308211b14e64eafb134a88.png" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet">
+    <title>Grocline - Dashboard</title>
+</head>
+<body>
+
+<!-- <h1>Dashbard is under development</h1>
+  -->
+
+<div class="Dashbaord_Main">
+    <div class="sidebar">
+        <div class="logo">
+            <div style="display: flex; align-items: center;">
+                <img src="../assets/file_000000005b308211b14e64eafb134a88.png" alt="Logo-Icon" class="logoIcon">
+                <h2>Groc<span class="logo-green">Line</span></h2>
+            </div>
+
+            <button id="sidebarToggle" class="sidebarToggle">☰</button>
+        </div>
+
+        <div class="sidebarLinks">
+            <div class="sidebarLink sidebarLink1" id="sidebarLink1"><i class="fa-solid fa-house fa-xl"></i><span>Home</span></div>
+            <div class="sidebarLink" id="sidebarLink3"><i class="fa-solid fa-basket-shopping fa-xl icon" title="Cart & History"></i>Cart</div>
+            <div class="sidebarLink" id="sidebarLink4"><i class="fa-solid fa-box fa-lg"></i>Products</div>
+            <div class="sidebarLink" id="sidebarLink2"><i class="fa-solid fa-circle-user fa-xl"></i><span>Profile</span></div>
+            <!-- <div class="sidebarLink" id="sidebarLink5"><i class="fa-solid fa-clock-rotate-left fa-lg"></i>History</div> -->
+            <div class="sidebarLink" id="sidebarLink6"><i class="fa-solid fa-cart-plus fa-lg"></i>Add Products</div>
+        </div>
+
+        <div class="userAccount" id="userAccount">
+            <div class="userInfo">
+                <h4 id="userSymbol">?</h4>
+                <div>
+                    <h5 id="infoUsername">User Name</h5>
+                    <p id="userRole">None</p>
+                </div>
+                <i class="fa-solid fa-right-from-bracket fa-lg" style="color: #004600;" id="sidebarLogOutBtn" title="Log out"></i>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="visual_Data">
+        
+        <div class="navbar">
+
+            <div class="searchBox">
+                <input type="text" id="searchInput"
+                placeholder="Search Anything...">
+                
+                <button class="searchBtn" type="button" id="searchBtn">
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                        width="20" height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                </button>
+            </div>
+        
+            <div class="navIcons">
+                <span style="display: flex; align-items: center;">
+                    <i class="fa-solid fa-basket-shopping fa-xl icon" title="Cart & History" style="color: #118d01;" id="cartBtnDashboard"></i><span class="cartCount" id="cartCount">0</span>
+                </span>
+                <span>
+                    <a href="../index.html" title="Home"><i class="fa-solid fa-house fa-xl icon" style="color: #118d01;"></i></a>
+                </span>
+            </div>
+        </div>
+        <!-- navBar-end -->
+
+        <h2>Welcome back, <span id="username">User</span> 👋</h2>
+        <p>Here's what's happening with your store today.</p>
+
+        <div class="dashboardSection" id="HomeSection">
+            <h2>Overview</h2>
+
+            <!-- <div class="homeSectionCards"> -->
+
+                <div class="overviewCards1" style="margin-top: 1%;">
+                    <div class="overviewCard1">
+                        <i class="fa-solid fa-box fa-2xl overviewCardsIcons"></i>
+                        <h2>Total Products</h2>
+                        <h1 id="numOfProducts">0</h1>
+                    </div>
+
+                    <div class="overviewCard1 overviewCard2">
+                        <i class="fa-solid fa-basket-shopping fa-2xl overviewCardsIcons"></i>
+                        <h2>Total Orders</h2>
+                        <h1 id="numOfOrders">0</h1>
+                    </div>
+                </div>
+
+                <div class="overviewCards1 overviewCards2">
+
+                    <div class="overviewCard1">
+                        <i class="fa-solid fa-layer-group fa-2xl overviewCardsIcons"></i>
+                        <h2>Categories</h2>
+                        <h1 id="numOfCategories">0</h1>
+                    </div>
+                    
+                    <div class="overviewCard1 overviewCard2">
+                        <i class="fa-solid fa-coins fa-2xl overviewCardsIcons"></i>
+                        <h2>Total Revenue</h2>
+                        <h1 id="totalRevenue">0</h1>
+                    </div>
+                </div>
+
+                <button class="homebtn" id="manageProductsBtn" style="margin-left: 68.5%;">Manage Products</button>
+                <button class="homebtn" id="viewOrdersBtn">View Cart</button>
+
+                <h2 style="margin-top: 2%;">Recent Products</h2>
+                <div class="recentProducts Cards" id="root3">
+                    <p style="color: grey;">Loading Recent Products...</p>
+                </div>
+
+        </div>
+        <!-- ---HomeSection--- -->
+           
+        <div class="dashboardSection" id="cartSection">
+            <h2>Your Cart</h2>
+            <div class="Cards" id="root4">
+                <p style="color: grey;">Loading Cart...</p>
+            </div>
+        </div>
+        <!-- ---cartSection--- -->
+        
+        <div class="dashboardSection productsSection" id="productsSection">
+            <h2 style="margin-top: 3%;">All Products</h2>
+            <div class="Cards" id="root">
+                <p style="color: grey;">Loading Products...</p>
+            </div>
+            
+            <h2 style="margin-top: 3%;">Products By Category</h2>
+            <div class="Cards" id="root2">
+                <p style="color: grey;">Loading Products...</p>
+            </div>
+        </div>
+        <!-- ---productsSection--- -->
+           
+        <div class="dashboardSection" id="profileSection">
+            <div class="userInfoCard" id="root5">
+                <!-- <p style="color: grey;">Loading User Profile...</p> -->
+                <div class="userBasicInfo">
+                    <h1 id="profileSymbol">S</h1>
+                    <div>
+                        <h2 id="profileName">Username</h2>
+                        <h4 id="profileRole">Administer</h4>
+                        <h5>Online</h5>
+                    </div>
+                </div>
+
+                <div class="personalInfo">
+                    <h2>Personal Information</h2>
+
+                    <div class="info">
+                        <div class="labels">
+                            <label for="name">Full Name</label>
+                            <label for="email">Email</label>
+                            <label for="role">User Role</label>
+                            <label for="phone">Phone No</label>
+                            <label for="accountStatus">Account Status</label>
+                            <label for="joined">Joined On</label>
+                        </div>
+                        <div class="inputs">
+                            <input type="text" id="name" value="Muhammad Shaheer Shaikh" disabled>
+                            <input type="email" id="email" value="example@gmail.com" disabled>
+                            <input type="text" id="role" value="Admin" disabled>
+                            <input type="text" id="phone" value="+92 XXX XXXX XX" disabled>
+                            <input type="text" id="accountStatus" value="Active" disabled>
+                            <input type="text" id="joined" value="DD/MM/YYYY - 00 : 00 : 00" disabled>
+                        </div>
+                    </div>
+
+                    <button class="btn" id="logOutBtn">Log out <i class="fa-solid fa-right-from-bracket" style="color: #004600;"></i></button>
+                    <!-- ---info--- -->
+                </div>
+                <!-- ---personalInfo--- -->
+            </div>
+            <!-- ---userInfocard--- -->
+
+            <div class="userInfoCard2">
+                <h2>FAQS</h2>
+                <p style="display: block;">If you have question feel free to Ask. </p>
+
+                <h4 id="question1">- Q : Do I need an account to shop?</h4>
+                <p class="answer" id="answer1">Yes, you need to sign in to access your shopping account.</p>
+                <h4 id="question2">- Q : How can I search for a product?</h4>
+                <p id="answer2" class="answer">Use the search bar to find your desired product.</p>
+                <h4 id="question3">- Q : Can I remove a product from my cart?</h4>
+                <p id="answer3" class="answer">Yes, you can remove products from your cart anytime.</p>
+                <!-- ---support--- -->
+            </div>
+            
+            <div class="userInfoCard2 support">
+                <h2>Help & Support</h2>
+
+                <div class="info">
+                    <div class="labels">
+                        <label for="email">Contact Email</label>
+                        <label for="name">Phone No</label>
+                    </div>
+                    <div class="inputs">
+                        <input type="email" id="email" value="support@grocline.com" disabled>
+                        <input type="text" id="name" value="+92 311 5209 371" disabled>
+                    </div>
+                </div>
+                <!-- ---info--- -->
+            </div>
+
+        </div>
+        <!-- ---profileSection--- -->
+           
+        <div class="dashboardSection" id="historySection">
+            <h2>Order History</h2>
+            <div class="Cards" id="root6">
+                <p style="color: grey;">Loading Order History...</p>
+            </div>
+        </div>
+        <!-- ---historySection--- -->
+           
+        <div class="dashboardSection" id="helpSection">
+            <h2>Add Products</h2>
+            <p>From here, You can add products on your store.</p>
+            
+    <div class="adminPanelContainer">
+        <h2>Add Product</h2>
+        <form action="" id="form">
+            <div class="field">
+                <label for="imageInpt">Product Image</label>
+                <input type="text" value="" class="" id="imageInpt" placeholder="Enter image link" required>
+            </div>
+
+            <div class="field">
+                <label for="titleInpt">Product Title</label>
+                <input type="text" value="" class="" id="titleInpt" placeholder="Enter product title" required>
+            </div>
+
+            <div class="field">
+                <label for="typeInpt">Product type</label>
+                <select name="type" id="typeInpt" class="" required>
+                    <option value="" selected disabled>Select Category</option>
+                    <option value="fruits">Fruits</option>
+                    <option value="vegetables">Vegetables</option>
+                    <option value="bakery">Bakery</option>
+                    <option value="essentials">Household Essentials</option>
+                    <option value="pantryStaples">Pantry Staples</option>
+                    <option value="snacks">Snacks</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="priceInpt">Product price</label>
+                <input type="text" value="" class="" id="priceInpt" placeholder="Enter product price" required>
+            </div>
+
+            <div class="field">
+                <label for="ratingsInpt" class=" mt-3">Product ratings</label>
+                <input type="number" value="" class="" id="ratingsInpt" placeholder="Enter product ratings" required>
+            </div>
+            <div class="field">
+                <label for="descriptionInpt" class=" mt-3">Product Description</label>
+                <textarea class="" placeholder="Add Product Description" id="descriptionInpt" required style="height: 100px"></textarea>
+            </div>
+
+            <button type="submit" class="mt-4 Btn" id="btn">Add Product</button>
+            <button type="button" class="mt-4 Btn"><a href="../index.html" class="webBtn">Go to home</a></button>
+        
+        </form>
+    </div>
+        </div>
+        <!-- ---helpSection-- -->
+
+        <div style="display: flex; justify-content: space-between; margin-top: 2%;">
+            <p>&copy; 2026 <Span>GrocLine.</Span> All rights reserved.</p>
+            <p>Developed by Muhammad Shaheer Shaikh </p>
+        </div>
+    </div>
+    <!-- visual-data-end -->
+
+</div>
+<!-- Dashboard_Main-end -->
+
+<script type="module" src="app.js"></script>
+<script src="https://kit.fontawesome.com/0ccb1c03b1.js" crossorigin="anonymous"></script>
+</body>
+</html>

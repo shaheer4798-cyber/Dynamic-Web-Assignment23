@@ -3,52 +3,278 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
     <link rel="stylesheet" href="style.css">
-    <title>Admin Panel</title>
+    <link rel="shortcut icon" href="./assets/file_000000005b308211b14e64eafb134a88.png" type="image/x-icon">
+    <title>GrocLine - Store</title>
 </head>
-<body>
+<body id="body">
 
-    <div class="main-container">
-        <h1>Add Product</h1>
-        <form action="" id="form">
-
-            <div class="form-field">
-                <label for="imageInpt" class="form-label mt-4">Product Image</label>
-                <input type="text" value="" value=" " value="" class="form-control" id="imageInpt" placeholder="Enter image link">
+    <div class="navbar">
+        <div class="logo">
+            <div style="display: flex;">
+                <img src="./assets/file_000000005b308211b14e64eafb134a88.png" alt="Logo-Icon" class="logoIcon">
+                <h2>Groc<span class="logo-green">Line</span></h2>
             </div>
 
-            <div class="form-field">
-                <label for="titleInpt" class="form-label mt-3">Product Title</label>
-                <input type="text" value="" value=" " value="" class="form-control" id="titleInpt" placeholder="Enter product title">
-            </div>
+            <button class="menuToggle" id="menuToggle">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
 
-            <div class="form-field">
-                <label for="typeInpt" class="form-label mt-3">Product type</label>
-                <input type="text" value="" value=" " value="" class="form-control" id="typeInpt" placeholder="Enter product type">
-            </div>
+    <div class="searchBox">
+        <input type="text" id="homeSearchInput"
+               placeholder="Search products...">
 
-            <div class="form-field">
-                <label for="priceInpt" class="form-label mt-3">Product price</label>
-                <input type="text" value="" value=" " value="" class="form-control" id="priceInpt" placeholder="Enter product price">
-            </div>
-
-            <div class="form-field">
-                <label for="ratingsInpt" class="form-label mt-3">Product ratings</label>
-                <input type="text" value="" value=" " value="" class="form-control" id="ratingsInpt" placeholder="Enter product ratings">
-            </div>
-            <div class="form-field">
-                <label for="descriptionInpt" class="form-label mt-3">Product Description</label>
-                <textarea class="form-control" placeholder="Add Product Description" id="descriptionInpt" style="height: 100px"></textarea>
-            </div>
-
-            <button type="submit" class="btn btn-primary mt-4" id="btn">Add Product</button>
-            <button type="button" class="btn btn-primary mt-4"><a href="./website/index.html" class="webBtn">Go to Website</a></button>
         
-        </form>
+        <button class="searchBtn" type="button" id="searchBtn">
+            <svg xmlns="http://www.w3.org/2000/svg"
+                 width="20" height="20"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2"
+                 stroke-linecap="round"
+                 stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.35-4.35"></path>
+            </svg>
+        </button>
+
     </div>
 
+        <div class="icons">
+            <a href="./index.html" title="Home"><i class="fa-solid fa-house fa-xl icon"></i></a>
+            <a href="./dashboard/index.html" title="Profile"><i class="fa-solid fa-circle-user fa-xl icon" id="profileBtn"></i></a>
+            <a href="./dashboard/index.html" title="Cart & History" style="display: flex; align-items: center;" id="cartBtn"><i class="fa-solid fa-basket-shopping fa-xl icon"></i><span class="cartCount" id="cartCount">0</span></a>
+            <a href="./forms/index.html" title="Login to your account">
+                <button class="btn">Login</button></a>
+            <a href="./forms/./sign up form/index.html" title="Create Account">
+                <button class="btn2">Register</button></a>
+        </div>
+
+    </div>
+
+            <div class="nav">
+                <a href="./index.html" class="nav-link" title="Home Page">Home</a>
+                <a href="./Products_Page/index.html" class="nav-link" title="Explore Products">Shop</a>
+                <a href="./dashboard/index.html" class="nav-link" title="Add Products">Dashboard</a>
+                <a href="#aboutSection" class="nav-link" title="About Us">About</a>
+                <a href="./Help & Support Page/index.html" class="nav-link" title="Help & support">Help & Support</a>
+            </div>
+            
+    <section id="home">
+        <div class="hero">
+            <div class="hero-right">
+                <h1>Freshness Delivered to Your <span class="door">Door.</span></h1>
+                <p>Shop Groceries Online with Grocline <br> -- Fast, Easy & Reliable!</p>
+                <button class="Btn"><span>Shop Now</span><i class="fa-solid fa-arrow-right-long"></i></button>
+            </div>
+
+            <img src="./assets/file_000000002010821181d3835e6881738c.png" alt="Hero-Image" class="heroImg">
+        </div>
+    </section>
+
+    <div class="tags">
+        <div class="tag1">
+                <img src="./assets/delivery-truck.png" alt="" class="tag2Img"> 
+            
+            <div>
+                <h4>Fast Delivery</h4>  
+                <p>Within 24h</p>         
+            </div>
+        </div>
+        
+        <div class="tag1">
+                <img src="./assets/protection.png" alt="" class="tagImg"> 
+            
+            <div>
+                <h4>Secure Payments</h4> 
+                <p>100% Safe</p>         
+            </div>
+        </div>
+
+        <div class="tag1">
+                <img src="./assets/price-tag.png" alt="" class="tagImg"> 
+            
+            <div>
+                <h4>Best Prices</h4> 
+                <p>Always</p>         
+            </div>
+        </div>
+
+        <div class="tag1">
+                <img src="./assets/support.png" alt="" class="tag2Img"> 
+            
+            <div>
+                <h4>24/7 Support</h4>
+                <p>Always Here</p>         
+            </div>
+        </div>
+
+    </div>
+
+    <section id="category" class="categorySection">
+
+        <h2>Shop by Catogery</h2> 
+
+        <div class="all-cards-container">
+            <div class="categoryCards">
+                <div class="categoryCard"><a href="./Products_Page/index.html#root2">
+                    <img src="./assets/fruits-vegetables-basket-generative-ai.jpg" alt="Fruits Image" class="categoryImg">
+                    <h3>Fruits & Vegetable</h3>
+                </a></div>
+                
+                <div class="categoryCard"><a href="./Products_Page/index.html#root2">
+                    <img src="./assets/62e6e5a7cb942028e99e8510.jpg" alt="Fruits Image" class="categoryImg">
+                    <h3>Dairy Items</h3>
+                </div></a>
+
+                <div class="categoryCard"><a href="./Products_Page/index.html#root2">
+                    <img src="./assets/spoon-pack-with-condiments.jpg" alt="Fruits Image" class="categoryImg">
+                    <h3>Pantry Staples</h3>
+                </div></a>
+
+                <div class="categoryCard"><a href="./Products_Page/index.html#root2">
+                    <img src="./assets/Colourful Cleaning Supplies Kit.webp" alt="Fruits Image" class="categoryImg">
+                    <h3>Household Essentials</h3>
+                </div></a>
+
+                <div class="categoryCard"><a href="./Products_Page/index.html#root2">
+                    <img src="./assets/Pakistani Snacks and Drinks Feast.webp" alt="Fruits Image" class="categoryImg">
+                    <h3>Snacks & Beverages</h3>
+                </div></a>
+            </div>
+        </div>
+    </section>
+
+    <section id="products" class="productsSection">
+
+        <h2>Products</h2> 
+        <div class="all-cards-container">
+            <div class="Cards" id="rootDiv">
+                <p style="color: grey; margin-left: 2%;">Loading Products...</p>
+            </div>
+        </div>
+        
+    </section>
+
+    <div class="slogen">
+        <h1>Shop Grocery Online With <span class="slogen_highlighted">GrocLine.</span></h1>
+        <p class="slogen_para">Fast, Easy & Reliable! Enjoy a smarter way to shop for your daily essentials<p>
+    </div>
+
+
+    <div class="aboutSection" id="aboutSection">
+        <h1>About us</h1>
+        <p>
+            Welcome to GrocLine Store, your trusted destination for convenient and hassle-free online grocery shopping. We bring a wide range of everyday grocery products together on one platform, including fresh fruits, vegetables, bakery items, snacks, beverages, pantry staples, and household essentials. Our aim is to make your daily shopping easier by providing a simple and user-friendly platform where you can explore different products, compare prices, and find everything you need without visiting multiple stores. With GrocLine, you can enjoy a convenient shopping experience while saving your valuable time and effort.
+            <br><br>
+            At GrocLine, we believe that quality groceries and a smooth shopping experience should be accessible to everyone. That's why we focus on offering a variety of products at affordable prices while making the entire ordering process quick, simple, and reliable. Whether you need fresh ingredients for your daily meals, snacks for your free time, or essential items for your home, GrocLine makes it easy to find them all in one place. Our goal is to bring convenience right to your doorstep and make online grocery shopping a better experience for every customer. GrocLine – Freshness Delivered to Your Door!
+        </p>
+    </div>
+
+    <section id="footer">
+        <div class="footer">
+            
+            <div class="footer-left">
+
+                <div class="footerLogo">
+                    <div>
+                        <img src="./assets/file_000000005b308211b14e64eafb134a88.png" alt="footer-logo" class="footerLogoIcon">
+                        <h1>Groc<span class="logo-green">Line</span></h1>
+                    </div>
+                        <p>Freshness Delivered to Your Door.</p>
+                </div>
+
+                <div class="bar"></div>
+
+                <p class="footerPara">Shop groceries online with GrocLine - <br>Fresh, affordable and always on time.</p>
+
+                <div class="footerTags">
+                    <div class="footerTag1 footerTag">
+                        <img src="./assets/delivery-truck-greenyellow.png" alt="" class="footerTagImg"> 
+                        
+                        <div>
+                            <h5>Fast <br> Delivery</h5>          
+                        </div>
+                    </div>
+                    
+                    <div class="footerTag1 footerTag">
+                        <img src="./assets/protection-greenyellow.png" alt="" class="footerTag2Img"> 
+                        
+                        <div>
+                            <h5>Secure <br>Payments</h5>  
+                        </div>
+                    </div>
+
+                    <div class="footerTag">
+                        <img src="./assets/support-greenyellow.png" alt="" class="footerTagImg"> 
+                        
+                        <div>
+                            <h5>24/7 <br>Support</h5>  
+                        </div>
+                    </div>
+                </div>
+                <!-- footerTags -->
+            </div>
+            <!-- footer-left -->
+
+
+                <div class="footerLinks">
+                    <h4>Quick Links</h4>
+
+                    <div>
+                        <a href="./index.html"><i class="fa-solid fa-angle-right fa-sm"></i>Home</a>
+                        <a href="./Products_Page/index.html" class="footerLink"><i class="fa-solid fa-angle-right fa-sm"></i>Shop</a>
+                        <a href="./dashboard/index.html" class="footerLink"><i class="fa-solid fa-angle-right fa-sm"></i>Dashboard</a>
+                        <a href="#aboutSection" class="footerLink"><i class="fa-solid fa-angle-right fa-sm"></i>About</a>
+                        <a href="./Help & Support Page/index.html" class="footerLink"><i class="fa-solid fa-angle-right fa-sm"></i>Help & Support</a>
+                    </div>
+                </div>
+
+                <div class="footerLinks">
+                    <h4>Customer Support</h4>
+                
+                    <div class="contactInfo">
+                        <div class="contactIcons">
+                            <i class="fa-solid fa-phone fa-lg"></i>
+                            <i class="fa-solid fa-envelope fa-lg" style="margin-top: 65%;"></i>
+                            <i class="fa-solid fa-location-dot fa-lg" style="margin-top: 70%;"></i>
+                        </div>
+                    
+                        <div class="contactText">
+                            <p>+92 318 11579210</p>
+                            <p>support@grocline.pk</p>
+                            <p>123 Grocery Street,<br>Lahore, Pakistan</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footerSocials">
+                    <h4 class="socialsHeading">Stay Connected</h4>
+
+                    <p>Get exclusive offers and latest updates.</p>
+                    <h4>Follow us on</h4>
+
+                    <div>
+                        <img src="./assets/facebook.png" alt="facebook" class="socialIcon">
+                        <img src="./assets/youtube.png" alt="youtube" class="socialIcon socialIcon2">
+                        <img src="./assets/instagram.png" alt="instagram" class="socialIcon socialIcon3">
+                        <img src="./assets/tik-tok.png" alt="tik-tok" class="socialIcon socialIcon4">
+                    </div>
+                </div>
+
+
+            </div>
+        </section>
+        
+        <div class="bottomFooter" style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+            <p>&copy; 2026 <Span>GrocLine.</Span> All rights reserved.</p>
+            <p>Developed by Muhammad Shaheer Shaikh </p>
+        </div>
+
+
 <script type="module" src="app.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+<script src="https://kit.fontawesome.com/0ccb1c03b1.js" crossorigin="anonymous"></script>
 </body>
 </html>

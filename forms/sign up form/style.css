@@ -1,0 +1,186 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f5f5f5;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+#Form {
+    width: 100%;
+}
+
+.main-container {
+    background-color: white;
+    width: 90%;
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 30px 40px 40px;
+    box-shadow: 1px 1px 20px rgba(0, 0, 0, 0.25);
+    border-radius: 10px;
+}
+
+.headings {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.headings h3 {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logoIcon {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+}
+
+.logo h2 {
+    margin: 0;
+    font-weight: bold;
+    font-family: 'Trebuchet MS', Arial, sans-serif;
+}
+
+.logo-green {
+    color: #118d01;
+}
+
+.field1,
+.field2 {
+    display: flex;
+    flex-direction: column;
+}
+
+.field1 {
+    margin-top: 30px;
+}
+
+.field2 {
+    margin-top: 18px;
+}
+
+input {
+    width: 100%;
+}
+
+.Btn {
+    display: block;
+    width: 100%;
+    background-color: #118d01;
+    color: white;
+    border: none;
+    padding: 12px 15px;
+    border-radius: 30px;
+    margin-top: 25px;
+    text-align: center;
+}
+
+.Btn:hover {
+    background-color: #039122;
+}
+
+.fa-google {
+    margin-right: 10px;
+}
+
+.Question {
+    font-weight: 500;
+}
+
+/* Tablet screens */
+@media all and (max-width: 768px) {
+    .main-container {
+        width: 85%;
+        padding: 30px;
+    }
+}
+
+/* Mobile screens */
+@media all and (max-width: 576px) {
+    .main-container {
+        width: 92%;
+        padding: 25px 20px;
+    }
+
+    .headings h3 {
+        font-size: 20px;
+    }
+
+    .logo h2 {
+        font-size: 23px;
+    }
+
+    .logoIcon {
+        width: 32px;
+        height: 32px;
+    }
+}
+
+/* Small mobile screens */
+@media all and (max-width: 380px) {
+    .main-container {
+        width: 96%;
+        padding: 20px 15px;
+    }
+
+    .headings {
+        flex-wrap: wrap;
+    }
+
+    .headings h3 {
+        font-size: 19px;
+    }
+
+    .logo h2 {
+        font-size: 21px;
+    }
+
+    .Btn {
+        font-size: 14px;
+    }
+}
+
+/* Large screens */
+@media all and (min-width: 1600px) {
+    .main-container {
+        max-width: 700px;
+        padding: 40px 50px;
+    }
+
+    .headings h3 {
+        font-size: 30px;
+    }
+
+    .logo h2 {
+        font-size: 30px;
+    }
+
+    .field1,
+    .field2 {
+        font-size: 18px;
+    }
+
+    input {
+        padding: 12px;
+    }
+
+    .Btn {
+        font-size: 18px;
+        padding: 15px;
+    }
+}

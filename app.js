@@ -1,37 +1,250 @@
-
-import { getFirestore, collection, addDoc, getDocs, serverTimestamp  } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js";
-import {  db  } from "../firebaseConfigurations.js";
+import {  collection, addDoc, getDocs, serverTimestamp, doc, updateDoc, deleteDoc  } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import {  db  } from "./firbaseConfigs/firebaseConfigurations.js"
 console.log("DataBase is here",db)
-const productcollRef = collection(db, "products")
 
-const productform = document.getElementById("form")
-const image = document.getElementById("imageInpt")
-const title = document.getElementById("titleInpt")
-const type = document.getElementById("typeInpt")
-const price = document.getElementById("priceInpt")
-const ratings = document.getElementById("ratingsInpt")
-const description = document.getElementById("descriptionInpt")
-const addBtn = document.getElementById("btn")
+const user = JSON.parse(localStorage.getItem("User"))
 
-productform.addEventListener('submit', async (e) => {
-    e.preventDefault();
+if (!user) {
+    window.location.href = "./forms/index.html";
+}
 
-    const text = "Rs. "
-    const obj = {
-        image: image.value,
-        title: title.value,
-        type: type.value,
-        price: text + price.value,
-        ratings: "⭐ " + ratings.value,
-        description: description.value,
-        createdAt: serverTimestamp()
+const userRef = doc(db, "users", user.uid)
+const productsCollRef = collection(db, "products")
+const ordersCollRef = collection(db, "allOrders")
+const userCartCollref = collection(userRef, "Cart")
+// const userCartHistoryCollref = collection(userRef, "Cart History")
+
+const rootDiv = document.getElementById('rootDiv')
+const userCartCount = document.getElementById('cartCount')
+const homeSearchBar = document.getElementById("homeSearchInput")
+const searchBtn = document.getElementById("searchBtn")
+
+if (homeSearchBar) {
+    homeSearchBar.addEventListener('click', () => {
+        window.location.href = "./search_Products/index.html"
+    })  
+}
+
+if (searchBtn) {
+    searchBtn.addEventListener('click', () => {
+        window.location.href = "./search_Products/index.html"
+    })  
+}
+
+const getActualPrice = (price) => {
+    return Number(price.toString().replace("Rs. ", "").trim())
+}
+
+let AllCartProducts = []
+console.log("Cart Product : ", AllCartProducts)
+
+const gettingCartProducts = async () => {
+    const getCart = await getDocs(userCartCollref)
+
+    AllCartProducts = []
+    let totalquantity = 0
+
+    getCart.forEach((rawProduct) => {
+        const product = rawProduct.data()
+
+        AllCartProducts.push({...product, id: rawProduct.id})
+
+        console.log("Product from Func : ", product.productId)
+        console.log("Cart Product from Func : ", AllCartProducts[0].productId)
+
+        totalquantity += product.quantity
+    })
+    if (userCartCount) {
+        userCartCount.innerText = totalquantity
     }
+    console.log("total quantity of products in cart.", totalquantity)
+}
+await gettingCartProducts()
+
+const getProductsFunc = async (params) => {
+    console.log("Products Getting")
+
     try {
-        const addingProduct = await addDoc(productcollRef, obj)
-        alert("product Added Successfully")
-    } 
+        const gettingProducts = await getDocs(productsCollRef)
+        console.log("Products getted")
+        rootDiv.innerHTML = ""
+        gettingProducts.forEach((rawProduct) => {
+            const product = rawProduct.data();
+            console.log(product)
+
+            const cardDiv = document.createElement('div')
+            const image = document.createElement('img')
+            const title = document.createElement('h3')
+            const type = document.createElement('h6')
+            const ratings = document.createElement('h5')
+            const description = document.createElement('p')
+            const priceAndBtnDiv = document.createElement('div') 
+            const price = document.createElement('h5')
+            const btn = document.createElement('button')
+            const ratingsAndTypeDiv = document.createElement('div')
+
+            cardDiv.className = "productCard"
+            image.className = "cardImg"
+            ratingsAndTypeDiv.className = "ratingsAndTypeDiv"
+            title.className = "cardTitle"
+            type.className = "cardType"
+            price.className = "cardPrice"
+            ratings.className = "cardRatings"
+            description.className = "cardDescription"
+            priceAndBtnDiv.className = "priceAndBtnDiv"
+            btn.className = "cardBtn"
+
+            image.src = product.image
+            title.innerText = product.title
+            type.innerText = product.type
+            price.innerText = "Rs. " + product.price
+            ratings.innerText = "⭐ " + product.ratings
+            description.innerText = product.description
+            btn.innerText = "Order Now"
+
+            image.src = product.image
+            title.innerText = product.title
+            type.innerText = product.type
+            price.innerText = product.price
+            ratings.innerText = product.ratings
+            description.innerText = product.description
+            btn.innerText = "Order Now"
+
+            ratingsAndTypeDiv.append(type, ratings)
+
+            cardDiv.append(image, ratingsAndTypeDiv, title, description, priceAndBtnDiv)
+            priceAndBtnDiv.append(price, btn)
+            rootDiv.appendChild(cardDiv)
+            image.src = product.image
+            image.className = "cardImg"
+            title.innerText = product.title
+            type.innerText = product.type
+            price.innerText = product.price
+            ratings.innerText = product.ratings
+            description.innerText = product.description
+            btn.innerText = "Add to cart"
+
+            btn.addEventListener('click', async (e) => {
+                e.preventDefault();
+                if (!user) {
+                    alert("Please Login before shoping.")
+                 return;   
+                }
+                btn.innerText = "Adding to cart..."
+                    const foundProduct = AllCartProducts.find((cartProduct) => {
+                        return cartProduct.productId === product.productId;
+                    })   
+                    console.log("Found Product : ", foundProduct) 
+
+                if(foundProduct){
+                    console.log("Cart Document ID:", foundProduct.id);
+                    await IncQuantityFunc(foundProduct.id, foundProduct.quantity,
+                        foundProduct.unitPrice ?? foundProduct.price, foundProduct.orderDocId)
+                    btn.innerText = "Add to cart"  
+                    return
+                }
+                else{
+                    try {
+                        const cartProduct = {
+                            title: product.title,
+                            price: product.price,
+                            unitPrice: getActualPrice(product.price),
+                            image: product.image,
+                            type: product.type,
+                            desc: product.description,
+                            productId: product.productId,
+                            orderedAt: serverTimestamp(),
+                            quantity: 1
+                        }
+                        const addOrder = await addDoc(ordersCollRef, cartProduct)
+                        const addCart = await addDoc(userCartCollref, {
+                            ...cartProduct,
+                            orderDocId: addOrder.id
+                        })
+                        // const addHistory = await addDoc(userCartHistoryCollref, cartProduct)
+                        alert("Product Added to your Cart.")
+                        console.log("Product Added To cart.")
+                        btn.innerText = "Add to cart"  
+                    } 
+                    catch (error) {
+                        btn.innerText = "Add to cart"  
+                        console.log(error)
+                    }}
+                gettingCartProducts()
+            })
+        });
+
+    }
     catch (error) {
         console.log(error)
     }
+}
+getProductsFunc();
+
+
+const IncQuantityFunc = async (productId, quantity, price, orderDocId) => {
+
+    const productQuantityRef = doc(userCartCollref, productId)
+    const perProductPrice = getActualPrice(price)
+    const newQuantity = quantity + 1
+    const newPrice = (perProductPrice * newQuantity)
+
+    try{
+        await updateDoc(productQuantityRef, {
+            quantity: newQuantity,
+            price: newPrice
+        })
+
+        if (orderDocId) {
+            const allOrdersRef = doc(ordersCollRef, orderDocId)
+
+            await updateDoc(allOrdersRef, {
+                quantity: newQuantity,
+                price: newPrice
+            })
+        }
+        console.log("Quantity Updated")
+        alert("Quantity Updated")
+        await gettingCartProducts()
+        // updatingNumberOfCart()
+
+    }
+    catch(err) {
+        console.log("Error found during updating data.", err)
+    }
+}
+
+let isCartClicked = false
+const cartBtn = document.getElementById('cartBtn')
+if(cartBtn) {
+    cartBtn.addEventListener('click', () => {
+        isCartClicked = true
+        localStorage.setItem("isCartClicked", JSON.stringify(isCartClicked))
     })
+}
+
+let isProfileClicked = false
+const profileBtn = document.getElementById('profileBtn')
+if(profileBtn) {
+    profileBtn.addEventListener('click', () => {
+        isProfileClicked = true
+        localStorage.setItem("isProfileBtnClicked", JSON.stringify(isProfileClicked))
+    })
+}
+
+const menuToggle = document.getElementById("menuToggle");
+const nav = document.querySelector(".nav");
+
+if (menuToggle) {
+    menuToggle.addEventListener("click", () => {
+        nav.classList.toggle("show");
+        
+        if (nav.classList.contains("show")) {
+            menuToggle.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+        } else {
+            menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+        }
+        
+    });
+}
 

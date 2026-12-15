@@ -1,0 +1,1368 @@
+body{
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.Dashbaord_Main{
+    display: grid;
+    grid-template-columns: 1fr 5fr;
+}
+
+.sidebar {
+    position: sticky;
+    top: 0; height: 100vh;
+    box-sizing: border-box;
+    background-color: #004600;
+    padding: 7% 0%;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    padding: 0 9%;
+}
+
+.logoIcon {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+}
+
+.logo h2 {
+    margin: 0; color: white;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+
+.logo-green {
+    color: #51ff00;
+}
+
+.sidebarLinks {
+    margin: 15% 0%;
+    min-width: 0;
+}
+
+.sidebarLinks {
+    display: flex;
+    flex-direction: column;
+    /* gap: 35px; */
+}
+
+.sidebarLinks div {
+    color: white;
+    text-decoration: none;
+    line-height: 1.4;
+}
+.sidebarLink{
+    padding: 11% 10%;
+    font-weight: 500;
+}
+.sidebarLink:hover{
+    color: #004600;
+    background-color: #51ff00;
+    /* border: 1px solid #004600; */
+    border-radius: 15px;
+    transition: all 0.3s ease;
+}
+
+.sidebarLink1 :active{
+    color: #004600;
+    background-color: #51ff00;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.sidebarLinks div i {
+    margin-right: 10%;
+}
+
+.userInfo{
+    display: flex; align-items: center;
+    justify-content: space-between;
+    background-color: #51ff00;
+    color: #004600;
+    margin: 6% 8%;
+    margin-top: 45%; padding: 2% 3%;
+    border-radius: 20px;
+}
+
+.userInfo h4{
+    margin: 0; color: #51ff00;
+    background-color: #004600;
+    border-radius: 20px;
+    padding: 3% 7%;
+}
+
+.userInfo h5{
+    margin: 0;
+}
+
+.userInfo p{
+    margin: 0;
+    font-size: 90%;
+    font-weight: 500;
+}
+.fa-right-from-bracket:hover{
+    color: #003d00;
+    transform: translateY(-2px);
+    text-shadow: 1px 1px 20px rgba(0, 0, 0, 0.37);
+    transition: all 0.3s ease;
+}
+
+.visual_Data{
+    background-color: #f7f7f7;
+    padding: 1.5% 2%;
+}
+.navbar{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.searchBox {
+    display: flex;
+    align-items: center;
+    width: 100%; height: 44px;
+    border: 1px solid #118d01;
+    padding: 0 5px 0 15px;
+    background: white;
+    max-width: 700px;
+    border-radius: 15px;
+    justify-self: center;
+}
+
+.searchBox input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 15px;
+    color: #222;
+}
+
+.searchBox input::placeholder {
+    color: #999;
+}
+
+.searchBtn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px; height: 36px;
+    background: #118d01; color: white;
+    border: none; border-radius: 15px;
+    cursor: pointer;
+}
+.searchBtn:hover {
+    background: #039122;
+}
+
+.navIcons{
+    display: flex;
+    align-items: center;
+    padding-right: .5%;
+    gap: 25%;
+}
+.fa-basket-shopping:hover{
+    color: #039122;
+    transform: translateY(-2px);
+    transition: all 0.3s ease;
+    text-shadow: 1px 1px 40px rgba(0, 0, 0, 0.26);
+}
+.cartCount{
+    /* border: 1px solid rgba(128, 128, 128, 0.521); */
+    background-color: #51ff00;
+    padding: 4.5% 20% 5% 16%;
+    margin-bottom: 25%;
+    border-radius: 15px;
+    color: #004600;
+    font-weight: bold;
+}
+
+.material-icons:hover{
+    color: #51ff00;
+}
+.navIcons span:hover{
+    color: #039122;
+    transform: translateY(-2px);
+    transition: all 0.3s ease;
+    text-shadow: 1px 1px 40px rgba(0, 0, 0, 0.26);
+}
+.visual_Data h2{
+    margin-bottom: 0;
+}
+.visual_Data p{
+    margin: 0;
+    font-weight: lighter;
+    /* color: rgb(92, 92, 92); */
+}
+
+.HomeSection {
+    display: none;
+}
+
+.homeSectionCards {
+    /* width: 100%; */
+    margin-top: 2%;
+    border-radius: 20px;
+    background-color: white;
+    border: 1px solid rgba(128, 128, 128, 0.3);
+    box-shadow: 1px 1px 20px rgba(0, 0, 0, 0.500);
+}
+
+.overviewCards1{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.overviewCard1{
+    background-color:#004600;
+    padding: 3%;
+    color: white;
+    border-radius: 20px;
+    width: 50%; margin: 1%;
+    margin-left: 0;
+    box-shadow: 1px 1px 15px rgba(68, 255, 21, 0.7);
+}
+.overviewCard2{
+    margin-left: 1%;
+}
+.overviewCard1 h1{
+    margin-bottom: 0;
+}
+.overviewCard1 h2{
+    margin-top: 7%;
+}
+.overviewCardsIcons{
+    color: #51ff00;
+}
+#root3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+#root4 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+.homeProductCard {
+    display: grid;
+    grid-template-columns: 85px minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    gap: 8px;
+    background-color: white;
+    border: 1px solid rgb(220, 220, 220);
+    box-shadow: 1px 1px 12px rgba(0, 0, 0, 0.10);
+    padding: 10px;
+    border-radius: 15px;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 120px;
+}
+.homeProductCard:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.10);
+    transition: all 0.3s ease;
+}
+.homebtn {
+    text-decoration: none;
+    background-color: #51ff00;
+    border: none; font-weight: bolder;
+    padding: 1.25% 2%; margin-top: 4%;
+    font-size: 100%; margin-right: 1%;
+    border-radius: 10px;
+    color: #004600;
+}
+.homebtn:hover {
+    background-color: #48e400;
+}
+
+.productsSection {
+    display: none;
+}
+
+#root {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.Cards {
+    margin-top: 2%;
+    gap: 20px;
+    padding: 2%;
+    border-radius: 20px;
+    background-color: white;
+    border: 1px solid rgba(128, 128, 128, 0.3);
+    box-shadow: 1px 1px 20px rgba(0, 0, 0, 0.100);
+}
+
+.productCard {
+    display: grid;
+    grid-template-columns: 85px minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    gap: 8px;
+    background-color: white;
+    border: 1px solid rgb(220, 220, 220);
+    box-shadow: 1px 1px 12px rgba(0, 0, 0, 0.10);
+    padding: 10px;
+    border-radius: 15px;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 120px;
+}
+.productCard:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.10);
+    transition: all 0.3s ease;
+}
+
+.cardImg {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    width: 85px;
+    height: 85px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 10px;
+    align-self: center;
+}
+
+
+.adminProductInfo {
+    grid-column: 2;
+    min-width: 0;
+}
+
+.cardTitle {
+    font-size: 16px;
+    text-transform: uppercase;
+    font-weight: bold;
+    margin: 2px 0 8px;
+}
+.cardQuantity {
+    font-size: 16px;
+    text-transform: uppercase;
+    font-weight: 100;
+    margin: 2px 0 8px;
+}
+
+.titleQuantityDiv {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.typePriceDiv {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+
+.cardType {
+    font-size: 12px;
+    text-transform: uppercase;
+    font-weight: 100;
+    margin: 0;
+    color: #777;
+}
+
+.cardPrice {
+    font-size: 14px;
+    font-weight: bold;
+    margin: 0;
+}
+
+.btnsDiv {
+    grid-column: 2;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    /* gap: 8px; */
+}
+
+.cardBtn {
+    background-color: #118d01;
+    border: none;
+    color: white;
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.cardBtn:hover {
+    background-color: #007c1b;
+    /* transform: translateY(-1px); */
+    transition: all 0.3s ease;
+}
+.decBtn{
+    border-radius: 8px 0px 0px 8px;
+    padding-right: 8px;
+    border-right: 1px solid rgb(220, 220, 220);;
+}
+.IncBtn{
+    border-radius: 0px 8px 8px 0px;
+    padding-left: 6px;
+}
+
+.deleteBtn {
+    background-color: #dc3545;
+    margin-left: 3%;
+}
+
+.deleteBtn:hover {
+    background-color: #bb2535;
+}
+
+.categorySection {
+    margin-top: 30px;
+}
+
+.categoryHeading {
+    color: #004600;
+    /* border-bottom: 1px solid #118d01; */
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+}
+
+.categoryProducts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.userInfoCard {
+    margin-top: 2%;
+    gap: 20px;
+    padding: 2%;
+    border-radius: 20px;
+    background-color: #003500;
+    color: white;
+    border: 1px solid rgba(128, 128, 128, 0.3);
+    box-shadow: 1px 1px 20px rgba(0, 0, 0, 0.100);
+}
+.userBasicInfo{
+    display: flex;
+    align-items: start;
+    padding-bottom: 2%;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.4);
+}
+.userBasicInfo h1{
+    background-color: #51ff00;
+    color: #004600;
+    padding: 2% 3%;
+    border-radius: 40px;
+    margin: 0;
+}
+.userBasicInfo div{
+    margin-left: 2%;
+    text-align: left;
+}
+.userBasicInfo h2{
+    margin: 0;
+}
+.userBasicInfo h4{
+    margin: 0;
+}
+.userBasicInfo h5{
+    margin-top: 2%; padding: 2% 5%;
+    color: white; border-radius: 20px;
+    background-color: #039122;
+    width: fit-content;
+}
+.info{
+    display: flex;
+    align-items: center;
+    margin-top: 3%;
+    /* justify-content: space-between; */
+}
+
+.labels{
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+}
+.HelpInputs{
+    display: flex;
+    flex-direction: column;
+    margin-left: 5%;
+    gap: 20px;
+}
+.HelpInputs input{
+    width: 200%;
+    padding: 5%;
+    border-radius: 5px;
+}
+.inputs{
+    display: flex;
+    flex-direction: column;
+    margin-left: 5%;
+    gap: 20px;
+}
+.inputs input{
+    width: 200%;
+    padding: 5%;
+    border-radius: 5px;
+    color: white;
+}
+.btn{
+    background-color: #51ff00;
+    border: none; font-weight: bolder;
+    font-size: 100%;
+    color: #004600;
+    padding: 1% 2%;
+    border-radius: 10px;
+    margin-top: 4%;
+}
+.btn:hover{
+    background-color: #4df300;
+}
+
+.userInfoCard2 {
+    margin-top: 2%;
+    gap: 20px;
+    padding: 2%;
+    border-radius: 20px;
+    background-color: #003500;
+    color: white;
+    border: 1px solid rgba(128, 128, 128, 0.3);
+    box-shadow: 1px 1px 20px rgba(0, 0, 0, 0.100);
+}
+
+.userInfoCard2 h4{
+    background-color: #51ff00;
+    color: #004600;
+    padding: 1% 2%; border-radius: 20px;
+    width: fit-content;
+}
+.userInfoCard2 h4:hover{
+    background-color: #4df300;
+    cursor: pointer;
+}
+.userInfoCard2 h2{
+    margin: 0;
+}
+.userInfoCard2 p{
+    display: none;
+    margin-top: 1%;
+    font-weight: normal;
+}
+.support{
+    border-top: 1px solid rgba(128, 128, 128, 0.3);
+    padding-top: 3%;
+}
+.answer{
+    background-color: #48e400;
+    color: #004600; font-weight: 500;
+    padding: 1% 2%; border-radius: 20px;
+    width: fit-content;
+}
+.adminPanelContainer{
+    margin-top: 2%;
+    gap: 20px;
+    padding: 2%;
+    border-radius: 20px;
+    background-color: white;
+    border: 1px solid rgba(128, 128, 128, 0.3);
+    box-shadow: 1px 1px 20px rgba(0, 0, 0, 0.100);
+    padding: 2% 5%;
+    padding-left: 3%;
+}
+.adminPanelContainer h2{
+    margin: 0;
+}
+a{
+    text-decoration: none;
+    color: white;
+}
+.Btn{
+    text-decoration: none;
+    background-color: #51ff00;
+    border: none; font-weight: bolder;
+    padding: 1.25% 2%; margin-top: 4%;
+    font-size: 100%; margin-right: 1%;
+    border-radius: 10px;
+    color: #004600;
+}
+.Btn:hover{
+    background-color: #48e400;
+}
+.webBtn{
+    color: #004600;
+}
+.webBtn:hover{
+    background-color: #48e400;
+}
+.adminPanelContainer input{
+    margin-top: 1%;
+    width: 100%;
+    padding:  1%;
+    color: grey;
+    border-radius: 10px;
+    outline: none;
+    border: 1px solid rgba(128, 128, 128, 0.3);
+}
+.adminPanelContainer textarea{
+    margin-top: 1%;
+    width: 100%;
+    padding:  1%;
+    color: grey;
+    border-radius: 10px;
+    outline: none;
+    border: 1px solid rgba(128, 128, 128, 0.3);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+.adminPanelContainer select{
+    width: 102.5%;
+    padding:  1%;
+    color: grey;
+    border-radius: 10px;
+    outline: none;
+    border: 1px solid rgba(128, 128, 128, 0.3);
+}
+.adminPanelContainer label {
+    margin-top: 2%;
+}
+.field{
+    margin-top: 2%;
+}
+
+/* General Responsive Settings */
+
+* {
+    box-sizing: border-box;
+}
+
+img {
+    max-width: 100%;
+}
+
+.Dashbaord_Main {
+    grid-template-columns: minmax(200px, 1fr) minmax(0, 5fr);
+}
+
+.visual_Data {
+    min-width: 0;
+}
+
+.searchBox {
+    min-width: 0;
+}
+
+.Cards,
+.productCard,
+.userInfoCard,
+.userInfoCard2,
+.adminPanelContainer {
+    min-width: 0;
+}
+
+/* Profile Inputs */
+
+.inputs {
+    width: 100%;
+    min-width: 0;
+    margin-left: 5%;
+}
+
+.inputs input {
+    width: 100%;
+    min-width: 0;
+    padding: 10px;
+}
+
+.adminPanelContainer select {
+    width: 100%;
+}
+
+/* Home Buttons */
+
+#manageProductsBtn {
+    margin-left: 0 !important;
+}
+
+@media screen and (min-width: 1600px) {
+
+    .Dashbaord_Main {
+        grid-template-columns: 280px minmax(0, 1fr);
+    }
+
+    .visual_Data {
+        padding: 25px 35px;
+    }
+
+    .sidebar {
+        padding-top: 50px;
+    }
+
+    .sidebarLink {
+        padding: 22px 25px;
+        font-size: 18px;
+    }
+
+    .logo h2 {
+        font-size: 28px;
+    }
+
+    .overviewCard1 {
+        padding: 35px;
+    }
+
+    .overviewCard1 h2 {
+        font-size: 25px;
+    }
+
+    .overviewCard1 h1 {
+        font-size: 36px;
+    }
+
+    #root,
+    #root3,
+    #root4,
+    .categoryProducts {
+        gap: 22px;
+    }
+
+    .productCard {
+        min-height: 140px;
+    }
+
+    .homeProductCard {
+        min-height: 140px;
+    }
+
+    .cardTitle {
+        font-size: 18px;
+    }
+
+    .cardPrice {
+        font-size: 16px;
+    }
+
+    .homebtn,
+    .btn,
+    .Btn {
+        font-size: 17px;
+    }
+}
+
+@media screen and (max-width: 1200px) {
+
+    .Dashbaord_Main {
+        grid-template-columns: 220px minmax(0, 1fr);
+    }
+
+    .sidebar {
+        padding-top: 35px;
+    }
+
+    .logo {
+        padding: 0 5%;
+    }
+
+    .logoIcon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .logo h2 {
+        font-size: 21px;
+    }
+
+    .sidebarLink {
+        padding: 15% 8%;
+        font-size: 14px;
+    }
+
+    .userInfo {
+        margin: 10% 5%;
+        margin-top: 55%;
+        padding: 8px;
+    }
+
+    .userInfo h5 {
+        font-size: 12px;
+    }
+
+    .userInfo p {
+        font-size: 11px;
+    }
+
+    .overviewCard1 {
+        padding: 25px;
+    }
+
+    #root,
+    #root3,
+    #root4,
+    .categoryProducts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .homebtn {
+        padding: 12px 18px;
+        font-size: 14px;
+    }
+
+    .adminPanelContainer {
+        padding: 25px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+
+    .Dashbaord_Main {
+        display: block;
+    }
+
+    .sidebar {
+        position: relative;
+        height: auto;
+        padding: 15px;
+    }
+
+    .logo {
+        justify-content: center;
+    }
+
+    .sidebarLinks {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        margin: 20px 0;
+    }
+
+    .sidebarLink {
+        width: 30%;
+        padding: 12px 5px;
+        text-align: center;
+        border-radius: 10px;
+        font-size: 14px;
+    }
+
+    .sidebarLinks div i {
+        margin-right: 5px;
+    }
+
+    .userInfo {
+        margin: 10px auto 0;
+        max-width: 350px;
+        padding: 10px;
+    }
+
+    .visual_Data {
+        padding: 20px;
+    }
+
+    .navbar {
+        gap: 15px;
+    }
+
+    .searchBox {
+        max-width: none;
+    }
+
+    .navIcons {
+        gap: 15px;
+    }
+
+    .overviewCard1 {
+        padding: 20px;
+    }
+
+    .overviewCard1 h2 {
+        font-size: 18px;
+    }
+
+    .overviewCard1 h1 {
+        font-size: 28px;
+    }
+
+    #root,
+    #root3,
+    #root4,
+    .categoryProducts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .productCard,
+    .homeProductCard {
+        grid-template-columns: 70px minmax(0, 1fr);
+    }
+
+    .cardImg {
+        width: 70px;
+        height: 70px;
+    }
+
+    .cardTitle {
+        font-size: 14px;
+    }
+
+    .btnsDiv {
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .cardBtn {
+        padding: 7px 9px;
+        font-size: 12px;
+    }
+
+    .userBasicInfo h1 {
+        padding: 15px;
+    }
+
+    .inputs input {
+        font-size: 13px;
+    }
+
+    .adminPanelContainer {
+        padding: 20px;
+    }
+
+    .visual_Data > div:last-child {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+}
+
+@media screen and (max-width: 576px) {
+
+    .visual_Data {
+        padding: 15px;
+    }
+
+    .sidebar {
+        padding: 15px 10px;
+    }
+
+    .sidebarLinks {
+        gap: 5px;
+    }
+
+    .sidebarLink {
+        width: 45%;
+        font-size: 13px;
+        padding: 12px 5px;
+    }
+
+    .sidebarLink i {
+        font-size: 14px;
+    }
+
+    .navbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 18px;
+    }
+
+    .searchBox {
+        width: 100%;
+        height: 42px;
+    }
+
+    .navIcons {
+        justify-content: center;
+        gap: 35px;
+    }
+
+    .overviewCards1 {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .overviewCard1 {
+        width: 100%;
+        margin: 10px 0;
+        padding: 20px;
+    }
+
+    .overviewCard1 h2 {
+        font-size: 17px;
+    }
+
+    .overviewCard1 h1 {
+        font-size: 26px;
+    }
+
+    #root,
+    #root3,
+    #root4,
+    .categoryProducts {
+        grid-template-columns: 1fr;
+    }
+
+    .productCard,
+    .homeProductCard {
+        grid-template-columns: 85px minmax(0, 1fr);
+    }
+
+    .cardImg {
+        width: 85px;
+        height: 85px;
+    }
+
+    .cardTitle {
+        font-size: 15px;
+    }
+
+    .btnsDiv {
+        justify-content: flex-start;
+    }
+
+    .homebtn {
+        padding: 12px 15px;
+        margin-top: 15px;
+        font-size: 13px;
+    }
+
+    .userBasicInfo {
+        align-items: center;
+    }
+
+    .userBasicInfo h2 {
+        font-size: 19px;
+    }
+
+    .info {
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .labels {
+        gap: 25px;
+        font-size: 13px;
+    }
+
+    .inputs {
+        margin-left: 0;
+        gap: 15px;
+    }
+
+    .inputs input {
+        padding: 9px;
+        font-size: 12px;
+    }
+
+    .userInfoCard2 h4 {
+        font-size: 13px;
+    }
+
+    .adminPanelContainer {
+        padding: 15px;
+    }
+
+    .adminPanelContainer input,
+    .adminPanelContainer select,
+    .adminPanelContainer textarea {
+        padding: 12px;
+    }
+
+    .Btn {
+        padding: 12px 15px;
+        font-size: 13px;
+    }
+
+    .visual_Data > div:last-child {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media screen and (max-width: 380px) {
+
+    .visual_Data {
+        padding: 10px;
+    }
+
+    .sidebarLink {
+        width: 48%;
+        font-size: 12px;
+    }
+
+    .logo h2 {
+        font-size: 21px;
+    }
+
+    .overviewCard1 {
+        padding: 15px;
+    }
+
+    .overviewCardsIcons {
+        font-size: 22px;
+    }
+
+    .productCard,
+    .homeProductCard {
+        grid-template-columns: 65px minmax(0, 1fr);
+        padding: 8px;
+        gap: 7px;
+    }
+
+    .cardImg {
+        width: 65px;
+        height: 65px;
+    }
+
+    .cardTitle {
+        font-size: 13px;
+    }
+
+    .cardPrice {
+        font-size: 12px;
+    }
+
+    .cardBtn {
+        padding: 6px 8px;
+        font-size: 11px;
+    }
+
+    .info {
+        gap: 5px;
+    }
+
+    .labels {
+        font-size: 11px;
+    }
+
+    .inputs input {
+        font-size: 11px;
+    }
+
+    .adminPanelContainer {
+        padding: 12px;
+    }
+}
+/* Sidebar Toggle Button */
+
+.sidebarToggle {
+    display: none;
+    background: #51ff00;
+    color: #004600;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+
+/* Profile Section Improvements */
+
+.userInfoCard,
+.userInfoCard2 {
+    width: 100%;
+    min-width: 0;
+    padding: 25px;
+}
+
+.info {
+    display: grid;
+    grid-template-columns: minmax(120px, 0.7fr) minmax(0, 1.3fr);
+    gap: 15px;
+    width: 100%;
+}
+
+.labels,
+.inputs {
+    min-width: 0;
+    margin: 0;
+    gap: 20px;
+}
+
+.inputs input {
+    width: 100%;
+    min-width: 0;
+    padding: 10px;
+}
+
+
+/* Mobile Sidebar */
+
+@media (max-width: 768px) {
+
+    .Dashbaord_Main {
+        display: block;
+    }
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        padding: 12px 15px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .sidebar .logo {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 5px 10px;
+    }
+
+    .sidebarToggle {
+        display: block;
+    }
+
+    .sidebarLinks {
+        display: none;
+        flex-direction: column;
+        margin: 15px 0 5px;
+        gap: 8px;
+    }
+
+    .sidebar.open .sidebarLinks {
+        display: flex;
+    }
+
+    .sidebarLink {
+        width: 100%;
+        padding: 13px 15px;
+        margin: 0;
+        text-align: left;
+        border-radius: 10px;
+    }
+
+    /* User Account */
+
+    .userAccount {
+        width: 100%;
+        margin: 12px 0 0;
+        padding: 10px;
+        border-radius: 15px;
+        min-height: 55px;
+        display: flex;
+        align-items: center;
+    }
+
+    .userInfo {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .visual_Data {
+        padding: 15px;
+    }
+
+    /* Profile */
+
+    .userInfoCard,
+    .userInfoCard2 {
+        padding: 18px;
+        margin-bottom: 15px;
+    }
+
+    .info {
+        grid-template-columns: minmax(90px, 0.8fr) minmax(0, 1.2fr);
+        gap: 10px;
+    }
+
+    .labels,
+    .inputs {
+        gap: 15px;
+    }
+
+    .inputs input {
+        font-size: 13px;
+        padding: 9px;
+    }
+}
+
+
+/* Small Mobile Screens */
+
+@media (max-width: 400px) {
+
+    .sidebar {
+        padding: 10px;
+    }
+
+    .sidebar .logo {
+        padding: 5px;
+    }
+
+    .userAccount {
+        padding: 8px;
+    }
+
+    .userInfoCard,
+    .userInfoCard2 {
+        padding: 12px;
+    }
+
+    .info {
+        grid-template-columns: minmax(80px, 0.8fr) minmax(0, 1.2fr);
+        gap: 7px;
+    }
+
+    .labels,
+    .inputs {
+        gap: 12px;
+        font-size: 12px;
+    }
+
+    .inputs input {
+        font-size: 12px;
+        padding: 8px;
+    }
+}
+/* Profile & Help Section Alignment */
+
+.userInfoCard .info,
+.userInfoCard2 .info {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 15px;
+    align-items: center;
+}
+
+.userInfoCard .labels,
+.userInfoCard .inputs,
+.userInfoCard2 .labels,
+.userInfoCard2 .inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin: 0;
+    width: 100%;
+}
+
+.userInfoCard .labels,
+.userInfoCard2 .labels {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin: 0;
+    width: 100%;
+}
+
+.userInfoCard .labels > *,
+.userInfoCard .inputs > *,
+.userInfoCard2 .labels > *,
+.userInfoCard2 .inputs > * {
+    height: 40px;
+    display: flex;
+    align-items: center;
+}
+
+.userInfoCard .inputs input,
+.userInfoCard2 .inputs input {
+    width: 100%;
+    height: 35px;
+    box-sizing: border-box;
+    padding: 8px;
+}
